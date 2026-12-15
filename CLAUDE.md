@@ -19,7 +19,7 @@ Repo state at hand-off: one commit (README only). No stack, CI or Netlify site y
 
 | Product | Repo | Netlify site | Public path |
 |---|---|---|---|
-| HeroQuest Player Companion (HQ) | `dschoenbauer/HeroQuestPlayerCompanion` (local checkout: `../hqpa`) | **owns davesgeektools.com today**; its `.netlify.app` name is **not confirmed yet**, so ask David and use a clearly marked placeholder | `/hq/...` |
+| HeroQuest Player Companion (HQ) | `dschoenbauer/HeroQuestPlayerCompanion` (local checkout: `../hqpa`) | `herosquestplayersheet` → `https://herosquestplayersheet.netlify.app`, which **owns davesgeektools.com today**. At cutover that site is linked to this repo and HQ gets a new Netlify site (name to be decided by David; use a clearly marked placeholder) | `/hq/...` |
 | Scavenger Hunt Builder | `dschoenbauer/davesgeektools-scavenger-hunt` (local: `../davesgeektools-scavenger-hunt`) | `dgt-scavenger-hunt` → `https://dgt-scavenger-hunt.netlify.app` | `/scavenger-hunt/` |
 | Minecraft | none yet | none | "coming soon" card |
 | Family games | none yet | none | "coming soon" card |
@@ -39,7 +39,10 @@ HQ's `public/_redirects`, in order:
 ```
 
 - **HQ already lives under `/hq/`.** The root `/` is only a 301 to `/hq/player-select/`, so "HQ moves under /hq" is mostly done. What changes is who owns `/`.
-- **HQ also serves files at the domain root**, outside `/hq/`: `ads.txt`, `robots.txt`, `sitemap.xml` (built), and `/assets`, `/css`, `/favicon`, `/forms`, `/img`, `/locales`, `/whats-new`. Once this repo owns the domain, each of those has to be proxied to HQ, moved under `/hq/` by an HQ change, or replaced here. **This is the biggest migration risk.** List every one in the proposal; a missed one is a broken HQ page.
+- **HQ also serves files at the domain root**, outside `/hq/`: `ads.txt`, `robots.txt`, `sitemap.xml` (built), and `/assets`, `/css`, `/favicon`, `/forms`, `/img`, `/js`, `/locales`, `/whats-new`. `/js` is webpack output, so it's gitignored and easy to miss, but every HQ page needs it. **This is the biggest migration risk:** a missed folder is a broken HQ page. HQ moves all eight folders under `/hq/` before the cutover (see Decisions).
+- **Saved characters store `/img/...` paths on players' devices**, so this repo must permanently redirect `/img/*` to `/hq/img/*` and never use `/img` for its own files.
+- **HQ's web manifest starts at `/`**, so installed HQ apps would open the hub. HQ fixes the manifest before the cutover.
+- **Redirect rules are case-sensitive.** Old `/HQ/...` links need their own proxy rule next to `/hq/*`.
 - `robots.txt` (HQ) lists two sitemaps: `https://davesgeektools.com/sitemap.xml` and `https://davesgeektools.com/scavenger-hunt/sitemap.xml`.
 - `ads.txt` (HQ) carries the AdSense publisher line. AdSense requires it at the domain root, so it has to keep answering at `https://davesgeektools.com/ads.txt` through the cutover with no gap (AdSense verification).
 
@@ -77,6 +80,13 @@ HQ's `public/_redirects`, in order:
 - **Screenshots:** for UI work, include them at 320px and on desktop, and judge them against David's intent, not just the ticket text.
 - **Shared checkouts:** if more than one Claude session uses a working directory, never switch branches in someone else's checkout. Use `git worktree`.
 - **Private details:** keep David's email and other personal details out of anything sent to outside services.
+
+## Decisions (David, 2026-12-15)
+
+1. **Cutover:** the domain stays on its existing Netlify site (`herosquestplayersheet`), which gets linked to this repo. HQ moves to a new Netlify site. The domain, DNS and certificate don't move, and rollback is "Publish deploy" on the last HQ deploy.
+2. **HQ's root folders** move under `/hq/` in an HQ release before the cutover. David opens that issue in the HQ repo.
+
+The full plan is the proposal comment on #1. It still needs David's OK before anything is built. The decisions above replace questions 1, 4 and 5 below.
 
 ## Open questions to raise in the #1 proposal
 
