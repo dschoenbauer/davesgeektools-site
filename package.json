@@ -1,0 +1,20 @@
+{
+  "name": "davesgeektools-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Root hub for davesgeektools.com: landing page, sitemap and routing",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "http-server public -p 4321 -c-1",
+    "test": "playwright test",
+    "check:routes": "playwright test --config playwright.routes.config.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "http-server": "^14.1.1"
+  }
+}

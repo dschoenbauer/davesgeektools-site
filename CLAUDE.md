@@ -13,7 +13,7 @@ Product code stays in each product's repo.
 
 The spec is **issue #1**: "Scaffold the davesgeektools.com root hub: landing page, sitemap, routing, and migration plan". Read it in full before doing anything. It was proposal-first; David approved the proposal comment on 2026-12-16 (see Decisions).
 
-Repo state at hand-off: one commit (README only). No stack, CI or Netlify site yet.
+Stack: static HTML and CSS in `public/`, with the hub's own assets in `public/hub/`. The domain still runs on the HeroQuest site until David does the cutover.
 
 ## The product family
 
@@ -90,8 +90,13 @@ HQ's `public/_redirects`, in order:
 4. **Look and feel:** each app, the hub included, has its own. The hub doesn't reuse the scavenger hunt's Confetti look. David: "The Root is our place to shine. It should be easy to use."
 5. **Timing:** HQ 1.6.0 ships first and has David's attention. The HQ folder move follows as its own release, then the cutover.
 
-David approved the proposal comment on #1 on 2026-12-16. It's the full plan: hub contents, `_redirects` rules, sitemap index, cutover steps and checks. Next is choosing a landing page mock-up; its wording still needs his approval.
+David approved the proposal comment on #1 on 2026-12-16. It's the full plan: hub contents, `_redirects` rules, sitemap index, cutover steps and checks. On 2026-12-16 he picked the "Hank welcomes you" landing page and approved its wording.
 
 ## Commands
 
-None yet. Add the real commands here (install, dev, build, test, lint, axe) as soon as the stack is approved and scaffolded.
+- `npm install`, then `npx playwright install chromium` once.
+- `npm run dev`: serves `public/` at http://localhost:4321. Netlify's redirects and headers don't run locally.
+- `npm test`: Playwright page tests (desktop, phone, 320px, axe) and file checks. CI runs the same.
+- `npm run check:routes`: live route check. `CHECK_ORIGIN` picks the deploy (default https://davesgeektools.com). It fails until the cutover.
+
+There's no build step and no linter.

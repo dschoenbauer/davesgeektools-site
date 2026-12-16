@@ -1,0 +1,9 @@
+# robots.txt for davesgeektools.com
+# Allow all search engines to crawl everything
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://davesgeektools.com/sitemap.xml
+Sitemap: https://davesgeektools.com/scavenger-hunt/sitemap.xml
