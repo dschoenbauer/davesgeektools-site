@@ -1,0 +1,281 @@
+/* The hub's own look: "Hank welcomes you". Not shared with any product. */
+
+@font-face {
+  font-family: 'Caprasimo';
+  src: url('fonts/caprasimo.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('fonts/nunito-sans.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --ink: #12233f;
+  --ink-soft: #43546f;
+  --hank-blue: #17509e;
+  --star-gold: #f0b43c;
+  --sky: #d9e8f8;
+  --sand: #fce7b8;
+  --dash: #7c8ca6;
+  --white: #fff;
+
+  --display: 'Caprasimo', Georgia, serif;
+  --body: 'Nunito Sans', system-ui, sans-serif;
+  --edge: clamp(16px, 4vw, 60px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 1.0625rem/1.4 var(--body);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Two halves side by side; they stack when there isn't room for both. */
+.hub {
+  flex: 1 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Hank's half */
+.welcome {
+  position: relative;
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 26px);
+  padding: clamp(22px, 4vw, 56px);
+  overflow: hidden;
+  background: var(--hank-blue);
+  color: var(--white);
+  text-align: center;
+}
+
+.welcome > * {
+  position: relative;
+}
+
+.welcome > .stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hank {
+  width: clamp(150px, 30vw, 380px);
+  height: auto;
+}
+
+.welcome h1 {
+  font-size: clamp(2.125rem, 1.2rem + 3vw, 3.625rem);
+  line-height: 1.04;
+}
+
+.welcome p {
+  max-width: 22em;
+  font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.375rem);
+  text-wrap: balance;
+}
+
+/* The apps' half */
+.apps {
+  flex: 1.45 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: clamp(24px, 4vw, 60px) var(--edge);
+}
+
+.apps h2 {
+  font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem);
+  line-height: 1.1;
+}
+
+.cards,
+.soons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.soons {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 24px);
+  padding: clamp(16px, 1.8vw, 24px);
+  border-radius: 20px;
+}
+
+.card--hq {
+  background: var(--sky);
+}
+
+.card--hunt {
+  background: var(--sand);
+}
+
+.card-art {
+  flex: none;
+  width: clamp(76px, 10vw, 136px);
+  height: clamp(70px, 9vw, 114px);
+}
+
+.card-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.card-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card h3 {
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  line-height: 1.12;
+}
+
+.card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The link is the app's name; this makes the whole card clickable. */
+.card a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card:hover {
+  box-shadow: 0 0 0 3px var(--hank-blue);
+}
+
+.card a:focus-visible {
+  outline: none;
+}
+
+.card a:focus-visible::after {
+  border-radius: 20px;
+  outline: 4px solid var(--hank-blue);
+  outline-offset: 3px;
+}
+
+.soon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 2px dashed var(--dash);
+  border-radius: 20px;
+}
+
+.soon-art {
+  flex: none;
+  width: 60px;
+  height: 50px;
+}
+
+.soon h3 {
+  font-size: 1.3125rem;
+  line-height: 1.15;
+}
+
+.soon p {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.legal {
+  padding: 22px var(--edge);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Small phones: smaller pictures leave more room for the words. */
+@media (max-width: 400px) {
+  .card-art {
+    width: 56px;
+    height: 52px;
+  }
+
+  .card-arrow {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* 404.html */
+.welcome--full {
+  flex: 1 0 auto;
+}
+
+.welcome--full .hank {
+  width: clamp(150px, 24vw, 280px);
+}
+
+.home-link {
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--star-gold);
+  color: var(--ink);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.home-link:hover {
+  box-shadow: 0 0 0 3px var(--white);
+}
+
+.home-link:focus-visible {
+  outline: 4px solid var(--white);
+  outline-offset: 3px;
+}

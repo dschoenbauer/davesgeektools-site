@@ -11,15 +11,15 @@ Guidance for Claude Code sessions working in this repo. It's also the hand-off f
 
 Product code stays in each product's repo.
 
-The spec is **issue #1**: "Scaffold the davesgeektools.com root hub: landing page, sitemap, routing, and migration plan". Read it in full before doing anything. **It's proposal-first:** post the plan and the migration sequence as a comment on #1, then wait for David's OK before building.
+The spec is **issue #1**: "Scaffold the davesgeektools.com root hub: landing page, sitemap, routing, and migration plan". Read it in full before doing anything. It was proposal-first; David approved the proposal comment on 2026-12-16 (see Decisions).
 
-Repo state at hand-off: one commit (README only). No stack, CI or Netlify site yet.
+Stack: static HTML and CSS in `public/`, with the hub's own assets in `public/hub/`. The domain still runs on the HeroQuest site until David does the cutover.
 
 ## The product family
 
 | Product | Repo | Netlify site | Public path |
 |---|---|---|---|
-| HeroQuest Player Companion (HQ) | `dschoenbauer/HeroQuestPlayerCompanion` (local checkout: `../hqpa`) | `herosquestplayersheet` → `https://herosquestplayersheet.netlify.app`, which **owns davesgeektools.com today**. At cutover that site is linked to this repo and HQ gets a new Netlify site (name to be decided by David; use a clearly marked placeholder) | `/hq/...` |
+| HeroQuest Player Companion (HQ) | `dschoenbauer/HeroQuestPlayerCompanion` (local checkout: `../hqpa`) | `herosquestplayersheet` → `https://herosquestplayersheet.netlify.app`, which **owns davesgeektools.com today**. At cutover that site is linked to this repo and HQ gets a new Netlify site, `dgt-hq` (not created yet) | `/hq/...` |
 | Scavenger Hunt Builder | `dschoenbauer/davesgeektools-scavenger-hunt` (local: `../davesgeektools-scavenger-hunt`) | `dgt-scavenger-hunt` → `https://dgt-scavenger-hunt.netlify.app` | `/scavenger-hunt/` |
 | Minecraft | none yet | none | "coming soon" card |
 | Family games | none yet | none | "coming soon" card |
@@ -81,21 +81,22 @@ HQ's `public/_redirects`, in order:
 - **Shared checkouts:** if more than one Claude session uses a working directory, never switch branches in someone else's checkout. Use `git worktree`.
 - **Private details:** keep David's email and other personal details out of anything sent to outside services.
 
-## Decisions (David, 2026-12-15)
+## Decisions (David, 2026-12-15 and 16)
 
 1. **Cutover:** the domain stays on its existing Netlify site (`herosquestplayersheet`), which gets linked to this repo. HQ moves to a new Netlify site. The domain, DNS and certificate don't move, and rollback is "Publish deploy" on the last HQ deploy.
 2. **HQ's root folders** move under `/hq/` in an HQ release before the cutover. David opens that issue in the HQ repo.
 
-The full plan is the proposal comment on #1. It still needs David's OK before anything is built. The decisions above replace questions 1, 4 and 5 below.
+3. **New HQ Netlify site:** `dgt-hq`. David creates it before the rehearsal. Until then, treat it as not live.
+4. **Look and feel:** each app, the hub included, has its own. The hub doesn't reuse the scavenger hunt's Confetti look. David: "The Root is our place to shine. It should be easy to use."
+5. **Timing:** HQ 1.6.0 ships first and has David's attention. The HQ folder move follows as its own release, then the cutover.
 
-## Open questions to raise in the #1 proposal
-
-1. HQ's Netlify `.netlify.app` name (needed for the `/hq/*` proxy target).
-2. Static HTML and CSS by hand, or a minimal build (for example Vite, the scavenger hunt's stack)? Keep it lightweight and justify any dependency.
-3. Sitemap: a sitemap index pointing at each product's own sitemap (HQ's, and `/scavenger-hunt/sitemap.xml`), or one flat list? An index means each product keeps owning its own URLs.
-4. Cutover order: add the domain to the new site, keep `ads.txt` and the root files serving, then move DNS and the domain. Include redirects for old HQ root URLs, Search Console (property and sitemaps), and a rollback (Netlify "Publish deploy" of the previous deploy, and moving the domain back).
-5. Where the root-level HQ files go (see the risk above).
+David approved the proposal comment on #1 on 2026-12-16. It's the full plan: hub contents, `_redirects` rules, sitemap index, cutover steps and checks. On 2026-12-16 he picked the "Hank welcomes you" landing page and approved its wording.
 
 ## Commands
 
-None yet. Add the real commands here (install, dev, build, test, lint, axe) as soon as the stack is approved and scaffolded.
+- `npm install`, then `npx playwright install chromium` once.
+- `npm run dev`: serves `public/` at http://localhost:4321. Netlify's redirects and headers don't run locally.
+- `npm test`: Playwright page tests (desktop, phone, 320px, axe) and file checks. CI runs the same.
+- `npm run check:routes`: live route check. `CHECK_ORIGIN` picks the deploy (default https://davesgeektools.com). It fails until the cutover.
+
+There's no build step and no linter.

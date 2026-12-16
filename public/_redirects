@@ -1,0 +1,14 @@
+# Product proxies. Keep these first so nothing shadows them.
+# - Always the product's production .netlify.app host, never a custom domain or a main-- deploy.
+# - Never add a rule for a product path without its slash: Netlify treats both the same, so it loops.
+# - Rules are case-sensitive, so old /HQ/ links need their own line. HQ's site redirects them.
+/scavenger-hunt/*   https://dgt-scavenger-hunt.netlify.app/scavenger-hunt/:splat   200!
+/hq/*               https://dgt-hq.netlify.app/hq/:splat                           200!
+/HQ/*               https://dgt-hq.netlify.app/HQ/:splat                           200!
+
+# Old HeroQuest addresses from when that app owned the domain.
+/player/*           /hq/player/:splat                                              301
+
+# Permanent: characters saved on players' devices point at /img/ pictures.
+# The hub must never keep its own files in /img.
+/img/*              /hq/img/:splat                                                 301

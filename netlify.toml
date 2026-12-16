@@ -1,0 +1,24 @@
+# The root hub of davesgeektools.com. Static files, no build.
+# Routing is in public/_redirects.
+
+[build]
+  publish = "public"
+  # Overrides any build command left in the Netlify site's settings. The domain's
+  # site built HeroQuest before this repo, so this matters at the cutover.
+  command = "echo 'No build step'"
+
+# Headers cover the hub's own files only. Never use "/*" here: product pages set
+# their own policies, and this one would break them. 404.html is served at any
+# address, so it carries its policy in a <meta> tag instead (as index.html does too).
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/hub/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
